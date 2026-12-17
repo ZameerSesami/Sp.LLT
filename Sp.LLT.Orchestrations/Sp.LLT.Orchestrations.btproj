@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{9606386A-919F-46A7-9392-BCB8CE730829}</ProjectGuid>
+    <ProjectTypeGuids>{EF7E3281-CD33-11D4-8326-00C04FA0CE8D};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>library</OutputType>
+    <GenericProcessing>true</GenericProcessing>
+    <RootNamespace>Sp.LLT.Orchestrations</RootNamespace>
+    <AssemblyName>Sp.LLT.Orchestrations</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <BpelCompliance>True</BpelCompliance>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>splltkey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System">
+      <Name>System</Name>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Name>System.XML</Name>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <Name>System.Configuration</Name>
+    </Reference>
+    <Reference Include="Microsoft.BizTalk.Pipeline">
+      <SpecificVersion>False</SpecificVersion>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.BizTalk.DefaultPipelines">
+      <Name>Microsoft.BizTalk.DefaultPipelines</Name>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.BizTalk.GlobalPropertySchemas">
+      <Name>Microsoft.BizTalk.GlobalPropertySchemas</Name>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.BizTalk.TestTools">
+      <Name>Microsoft.BizTalk.TestTools</Name>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.XLANGs.BaseTypes">
+      <Name>Microsoft.XLANGs.BaseTypes</Name>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="splltkey.snk" />
+  </ItemGroup>
+  <ItemGroup>
+    <XLang Include="Process_LLTInvoiceFFToDB.odx">
+      <TypeName>Process_WHLInvoiceFFToDB</TypeName>
+      <Namespace>Sp.LLT.Orchestrations</Namespace>
+      <SubType>Task</SubType>
+    </XLang>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sp.LLT.APICall\Sp.LLT.APICall.csproj">
+      <Project>{1b3e0c79-4ee6-4c5b-98d7-1d392f7992d2}</Project>
+      <Name>Sp.LLT.APICall</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sp.LLT.Common\Sp.LLT.Common.csproj">
+      <Project>{32e1d897-34a7-4d71-8a40-b832aeb10dbc}</Project>
+      <Name>Sp.LLT.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sp.LLT.Schemas\Sp.LLT.Schemas.btproj">
+      <Project>{0be6ea44-ce0d-4bff-9eb8-0aeba21b18a5}</Project>
+      <Name>Sp.LLT.Schemas</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sp.LLT.Transforms\Sp.LLT.Transforms.btproj">
+      <Project>{d9b8b0d8-8d06-46d5-81cb-a4540d2da28f}</Project>
+      <Name>Sp.LLT.Transforms</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <XLang Include="Process_LLTInvoices_API.odx">
+      <TypeName>Process_LLTInvoices_API</TypeName>
+      <Namespace>Sp.LLT.Orchestrations</Namespace>
+      <SubType>Task</SubType>
+    </XLang>
+  </ItemGroup>
+  <ItemGroup>
+    <XLang Include="Process_LLTCreditNoteFF_DB.odx">
+      <TypeName>Process_LLTCreditNoteFF_DB</TypeName>
+      <Namespace>Sp.LLT.Orchestrations</Namespace>
+      <SubType>Task</SubType>
+    </XLang>
+  </ItemGroup>
+  <ItemGroup>
+    <XLang Include="Process_LLT_ReturnFile.odx">
+      <TypeName>Process_LLT_ReturnFile</TypeName>
+      <Namespace>Sp.LLT.Orchestrations</Namespace>
+      <SubType>Task</SubType>
+    </XLang>
+  </ItemGroup>
+  <ItemGroup>
+    <XLang Include="Process_LLTCreditNote_ReturnFF.odx">
+      <TypeName>Process_LLTCreditNote_ReturnFF</TypeName>
+      <Namespace>Sp.LLT.Orchestrations</Namespace>
+      <SubType>Task</SubType>
+    </XLang>
+    <Map Include="Map_DBResp_InvReturnFF.btm">
+      <TypeName>Map_DBResp_InvReturnFF</TypeName>
+      <Namespace>Sp.LLT.Orchestrations</Namespace>
+      <SubType>Task</SubType>
+    </Map>
+    <Map Include="Map_DBResp_CNReturnFF.btm">
+      <TypeName>Map_DBResp_CNReturnFF</TypeName>
+      <Namespace>Sp.LLT.Orchestrations</Namespace>
+      <SubType>Task</SubType>
+    </Map>
+    <Content Include="Map_DBResp_CNReturnFF.xsl" />
+    <Content Include="Map_DBResp_InvReturnFF.xsl" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\BizTalk\BizTalkC.targets" />
+</Project>

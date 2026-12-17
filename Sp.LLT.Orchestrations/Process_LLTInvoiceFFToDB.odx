@@ -1,0 +1,606 @@
+﻿#if __DESIGNER_DATA
+#error Do not define __DESIGNER_DATA.
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<om:MetaModel MajorVersion="1" MinorVersion="3" Core="2b131234-7959-458d-834f-2dc0769ce683" ScheduleModel="66366196-361d-448d-976f-cab5e87496d2" xmlns:om="http://schemas.microsoft.com/BizTalk/2003/DesignerData">
+    <om:Element Type="Module" OID="beed60d4-d85d-4114-a1e9-f91fc381a2b8" LowerBound="1.1" HigherBound="204.1">
+        <om:Property Name="ReportToAnalyst" Value="True" />
+        <om:Property Name="Name" Value="Sp.LLT.Orchestrations" />
+        <om:Property Name="Signal" Value="False" />
+        <om:Element Type="PortType" OID="2093658a-5af3-4385-9972-6462b1511365" ParentLink="Module_PortType" LowerBound="4.1" HigherBound="11.1">
+            <om:Property Name="Synchronous" Value="False" />
+            <om:Property Name="TypeModifier" Value="Internal" />
+            <om:Property Name="ReportToAnalyst" Value="True" />
+            <om:Property Name="Name" Value="PortType_RcvLLTInvoiceFF" />
+            <om:Property Name="Signal" Value="False" />
+            <om:Element Type="OperationDeclaration" OID="cbc318d7-c29e-48e9-be7c-5baa8f0577d0" ParentLink="PortType_OperationDeclaration" LowerBound="6.1" HigherBound="10.1">
+                <om:Property Name="OperationType" Value="OneWay" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="Operation_1" />
+                <om:Property Name="Signal" Value="False" />
+                <om:Element Type="MessageRef" OID="44ef25d5-8a12-47fd-96e3-57ada9738a45" ParentLink="OperationDeclaration_RequestMessageRef" LowerBound="8.13" HigherBound="8.37">
+                    <om:Property Name="Ref" Value="Sp.LLT.Schemas.InvoiceFF" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Request" />
+                    <om:Property Name="Signal" Value="True" />
+                </om:Element>
+            </om:Element>
+        </om:Element>
+        <om:Element Type="PortType" OID="f18e13ce-e28d-4e4d-a4b8-e01107fd6246" ParentLink="Module_PortType" LowerBound="11.1" HigherBound="18.1">
+            <om:Property Name="Synchronous" Value="True" />
+            <om:Property Name="TypeModifier" Value="Internal" />
+            <om:Property Name="ReportToAnalyst" Value="True" />
+            <om:Property Name="Name" Value="PortType_SndRcvLLTInvoiceFFtoDB" />
+            <om:Property Name="Signal" Value="False" />
+            <om:Element Type="OperationDeclaration" OID="be8cd5e4-5273-4a91-bb68-15a7b102e368" ParentLink="PortType_OperationDeclaration" LowerBound="13.1" HigherBound="17.1">
+                <om:Property Name="OperationType" Value="RequestResponse" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="Operation_1" />
+                <om:Property Name="Signal" Value="False" />
+                <om:Element Type="MessageRef" OID="cb7b8e71-9f75-4f1d-9ad8-08257d813bbd" ParentLink="OperationDeclaration_RequestMessageRef" LowerBound="15.13" HigherBound="15.88">
+                    <om:Property Name="Ref" Value="Sp.LLT.Schemas.uspLLTInvInsert_TypedProcedure_dbo.InterfaceLLTInvoiceInsert" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Request" />
+                    <om:Property Name="Signal" Value="True" />
+                </om:Element>
+                <om:Element Type="MessageRef" OID="909c76e5-4676-4695-8db5-03edf3386e69" ParentLink="OperationDeclaration_ResponseMessageRef" LowerBound="15.90" HigherBound="15.173">
+                    <om:Property Name="Ref" Value="Sp.LLT.Schemas.uspLLTInvInsert_TypedProcedure_dbo.InterfaceLLTInvoiceInsertResponse" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Response" />
+                    <om:Property Name="Signal" Value="True" />
+                </om:Element>
+            </om:Element>
+        </om:Element>
+        <om:Element Type="ServiceDeclaration" OID="735da7fc-ee44-4407-b7d6-d1491d55cfb3" ParentLink="Module_ServiceDeclaration" LowerBound="18.1" HigherBound="203.1">
+            <om:Property Name="InitializedTransactionType" Value="True" />
+            <om:Property Name="IsInvokable" Value="False" />
+            <om:Property Name="TypeModifier" Value="Internal" />
+            <om:Property Name="ReportToAnalyst" Value="True" />
+            <om:Property Name="Name" Value="Process_LLTInvoiceFFToDB" />
+            <om:Property Name="Signal" Value="True" />
+            <om:Element Type="VariableDeclaration" OID="88849d7c-fb66-42d2-9a02-3e7402c7750c" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="31.1" HigherBound="32.1">
+                <om:Property Name="UseDefaultConstructor" Value="False" />
+                <om:Property Name="Type" Value="System.String" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="varValidationErrors" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="VariableDeclaration" OID="e67bdc0e-a652-45b8-b269-b42e89515d4a" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="32.1" HigherBound="33.1">
+                <om:Property Name="UseDefaultConstructor" Value="False" />
+                <om:Property Name="Type" Value="System.String" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="varLoopItem" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="VariableDeclaration" OID="1276ba52-d192-4de5-8e5d-8b1453c7cfb9" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="33.1" HigherBound="34.1">
+                <om:Property Name="InitialValue" Value="0" />
+                <om:Property Name="UseDefaultConstructor" Value="False" />
+                <om:Property Name="Type" Value="System.Int32" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="varLoopCounter" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="VariableDeclaration" OID="bc3b258f-e6f5-4075-b06b-91bf3643ed8f" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="34.1" HigherBound="35.1">
+                <om:Property Name="UseDefaultConstructor" Value="False" />
+                <om:Property Name="Type" Value="System.String" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="varFileName" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="VariableDeclaration" OID="7cd750b0-3644-4dd5-a0ee-e48b5619e526" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="35.1" HigherBound="36.1">
+                <om:Property Name="UseDefaultConstructor" Value="False" />
+                <om:Property Name="Type" Value="System.String" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="varExceptionmsg" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="VariableDeclaration" OID="e7567413-6c9b-4f33-9fcd-44a5ee34fdf4" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="36.1" HigherBound="37.1">
+                <om:Property Name="UseDefaultConstructor" Value="True" />
+                <om:Property Name="Type" Value="System.Text.StringBuilder" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="varEmailBody" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="VariableDeclaration" OID="aa74a70f-37e8-4ce8-96c2-ef482f0b9a95" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="37.1" HigherBound="38.1">
+                <om:Property Name="UseDefaultConstructor" Value="True" />
+                <om:Property Name="Type" Value="System.Xml.XmlDocument" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="varTempXML" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="VariableDeclaration" OID="68b9aa60-f5dd-4cf2-9209-459c05e708bc" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="38.1" HigherBound="39.1">
+                <om:Property Name="UseDefaultConstructor" Value="False" />
+                <om:Property Name="Type" Value="System.Int32" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="varCount" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="bac22877-0df9-4e69-b9b6-943583983c94" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="25.1" HigherBound="26.1">
+                <om:Property Name="Type" Value="Sp.LLT.Schemas.InvoiceFF" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="msgInvoiceFF" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="0e9f8319-a2e3-4e90-934a-e1ee80d30f6b" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="26.1" HigherBound="27.1">
+                <om:Property Name="Type" Value="Sp.LLT.Schemas.SSOValues" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="msgSSOValues" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="5bfc8337-a10b-4ee6-90dc-315a2921c7ea" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="27.1" HigherBound="28.1">
+                <om:Property Name="Type" Value="Sp.LLT.Schemas.InvoiceXML" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="msgInternalXML" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="d934ee7e-4e9e-4d68-af4a-cb4eb0e823c0" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="28.1" HigherBound="29.1">
+                <om:Property Name="Type" Value="Sp.LLT.Schemas.InvoiceInternalSingle" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="msgSingle" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="3c7ad7d8-35b4-4d66-91a5-1042b6504a75" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="29.1" HigherBound="30.1">
+                <om:Property Name="Type" Value="Sp.LLT.Schemas.uspLLTInvInsert_TypedProcedure_dbo.InterfaceLLTInvoiceInsert" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="msgDBreq" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="9332594f-e784-413a-a4b0-191883fedb71" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="30.1" HigherBound="31.1">
+                <om:Property Name="Type" Value="Sp.LLT.Schemas.uspLLTInvInsert_TypedProcedure_dbo.InterfaceLLTInvoiceInsertResponse" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="msgDBresp" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="ServiceBody" OID="97b3f3db-65e6-4d54-a3c4-c075919de630" ParentLink="ServiceDeclaration_ServiceBody">
+                <om:Property Name="Signal" Value="False" />
+                <om:Element Type="Receive" OID="dc1e1015-1212-4f7e-bba1-1a1cc82df6c3" ParentLink="ServiceBody_Statement" LowerBound="41.1" HigherBound="50.1">
+                    <om:Property Name="Activate" Value="True" />
+                    <om:Property Name="PortName" Value="Port_RcvLLTInvoiceFF" />
+                    <om:Property Name="MessageName" Value="msgInvoiceFF" />
+                    <om:Property Name="OperationName" Value="Operation_1" />
+                    <om:Property Name="OperationMessageName" Value="Request" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Receive_1" />
+                    <om:Property Name="Signal" Value="True" />
+                </om:Element>
+                <om:Element Type="VariableAssignment" OID="227a846c-918b-44fa-9194-0a9ba65b9ae1" ParentLink="ServiceBody_Statement" LowerBound="50.1" HigherBound="55.1">
+                    <om:Property Name="Expression" Value="System.Diagnostics.EventLog.WriteEntry(&quot;LLT InvoiceFF Process Start&quot;,&quot;LLT InvoiceFF Process Started&quot;);&#xD;&#xA;varFileName = msgInvoiceFF(FILE.ReceivedFileName);&#xD;&#xA;varFileName = System.IO.Path.GetFileName(varFileName);&#xD;&#xA;System.Diagnostics.EventLog.WriteEntry(&quot;FileName&quot;,varFileName);" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Process_Start" />
+                    <om:Property Name="Signal" Value="False" />
+                </om:Element>
+                <om:Element Type="Scope" OID="5de63f4b-5316-4a44-9ad2-f23aad3ebd7a" ParentLink="ServiceBody_Statement" LowerBound="55.1" HigherBound="199.1">
+                    <om:Property Name="InitializedTransactionType" Value="True" />
+                    <om:Property Name="IsSynchronized" Value="False" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Scope_1" />
+                    <om:Property Name="Signal" Value="True" />
+                    <om:Element Type="VariableAssignment" OID="17e5d737-03a5-48b0-a061-205e3cd87261" ParentLink="ComplexStatement_Statement" LowerBound="60.1" HigherBound="74.1">
+                        <om:Property Name="Expression" Value="if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read(&quot;Sp.LLT&quot;, &quot;ShowAdminLogs&quot;)) == &quot;Yes&quot;)&#xA;{&#xA;    varTempXML= new System.Xml.XmlDocument();&#xD;&#xA;    varTempXML = msgInvoiceFF;&#xD;&#xA;    if(varTempXML.OuterXml.Length &lt; 30000)&#xA;    {&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgInvoiceFF&quot;,varTempXML.OuterXml);&#xA;    }&#xA;    else&#xA;    {&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgInvoiceFF&quot;,varTempXML.OuterXml.Substring(0,29500));&#xA;    }&#xD;&#xA;}" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Print_Logs" />
+                        <om:Property Name="Signal" Value="True" />
+                    </om:Element>
+                    <om:Element Type="Construct" OID="25f9afa1-93d4-4972-80d1-a1ac07c33ad1" ParentLink="ComplexStatement_Statement" LowerBound="74.1" HigherBound="80.1">
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Const_FF_InternalXML" />
+                        <om:Property Name="Signal" Value="True" />
+                        <om:Element Type="Transform" OID="5d220e24-288f-48b5-aa45-00f5ea23ceba" ParentLink="ComplexStatement_Statement" LowerBound="77.1" HigherBound="79.1">
+                            <om:Property Name="ClassName" Value="Sp.LLT.Transforms.Map_InvoiceFF_InvoiceInternal" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Name" Value="Transform_1" />
+                            <om:Property Name="Signal" Value="True" />
+                            <om:Element Type="MessagePartRef" OID="e14883c8-bb84-4eaf-b0ae-06b717dbfa22" ParentLink="Transform_OutputMessagePartRef" LowerBound="78.36" HigherBound="78.50">
+                                <om:Property Name="MessageRef" Value="msgInternalXML" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="MessagePartReference_2" />
+                                <om:Property Name="Signal" Value="False" />
+                            </om:Element>
+                            <om:Element Type="MessagePartRef" OID="a995326b-ec89-45bd-9998-c6fd2e0fda97" ParentLink="Transform_InputMessagePartRef" LowerBound="78.103" HigherBound="78.115">
+                                <om:Property Name="MessageRef" Value="msgInvoiceFF" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="MessagePartReference_1" />
+                                <om:Property Name="Signal" Value="False" />
+                            </om:Element>
+                        </om:Element>
+                        <om:Element Type="MessageRef" OID="3465374c-6802-4c7c-b24b-cc62429ae5d5" ParentLink="Construct_MessageRef" LowerBound="75.31" HigherBound="75.45">
+                            <om:Property Name="Ref" Value="msgInternalXML" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Signal" Value="False" />
+                        </om:Element>
+                    </om:Element>
+                    <om:Element Type="VariableAssignment" OID="f0513996-0f16-4ac3-8c17-7da9bd9b1a65" ParentLink="ComplexStatement_Statement" LowerBound="80.1" HigherBound="95.1">
+                        <om:Property Name="Expression" Value="&#xA;if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read(&quot;Sp.LLT&quot;, &quot;ShowAdminLogs&quot;)) == &quot;Yes&quot;)&#xA;{&#xA;    varTempXML= new System.Xml.XmlDocument();&#xD;&#xA;    varTempXML = msgInternalXML;&#xD;&#xA;    if(varTempXML.OuterXml.Length &lt; 30000)&#xA;    {&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgInternalXML&quot;,varTempXML.OuterXml);&#xA;    }&#xA;    else&#xA;    {&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LTTmsgInternalXML&quot;,varTempXML.OuterXml.Substring(0,29500));&#xA;    }&#xD;&#xA;}" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Print_Logs" />
+                        <om:Property Name="Signal" Value="True" />
+                    </om:Element>
+                    <om:Element Type="VariableAssignment" OID="4f9a3f0d-cee3-4763-b9ea-397f76463453" ParentLink="ComplexStatement_Statement" LowerBound="95.1" HigherBound="97.1">
+                        <om:Property Name="Expression" Value="varCount = System.Convert.ToInt32(xpath(msgInternalXML,&quot;count(/*[local-name()='Invoices' and namespace-uri()='http://Sp.LLT.Schemas.InvoiceXML']/*[local-name()='Invoice' and namespace-uri()=''])&quot;));" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="LoopCounter" />
+                        <om:Property Name="Signal" Value="True" />
+                    </om:Element>
+                    <om:Element Type="While" OID="886dc624-51fe-42e4-b372-31c2aa979690" ParentLink="ComplexStatement_Statement" LowerBound="97.1" HigherBound="188.1">
+                        <om:Property Name="Expression" Value="varLoopCounter &lt; varCount" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Loop_EachInvoice" />
+                        <om:Property Name="Signal" Value="True" />
+                        <om:Element Type="Scope" OID="a15d6240-1ae8-4a48-960c-039e2f7e7ea8" ParentLink="ComplexStatement_Statement" LowerBound="100.1" HigherBound="187.1">
+                            <om:Property Name="InitializedTransactionType" Value="True" />
+                            <om:Property Name="IsSynchronized" Value="False" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Name" Value="Try" />
+                            <om:Property Name="Signal" Value="True" />
+                            <om:Element Type="Construct" OID="8a5be09d-4eb9-4f65-ba68-51e438161c2d" ParentLink="ComplexStatement_Statement" LowerBound="105.1" HigherBound="124.1">
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="Const_Single" />
+                                <om:Property Name="Signal" Value="True" />
+                                <om:Element Type="MessageAssignment" OID="c76a397a-c444-4de6-ad72-0e8b506c466e" ParentLink="ComplexStatement_Statement" LowerBound="108.1" HigherBound="123.1">
+                                    <om:Property Name="Expression" Value="varLoopCounter = varLoopCounter + 1;&#xD;&#xA;varLoopItem = varLoopCounter.ToString();&#xD;&#xA;&#xD;&#xA;// Extract the invoice&#xD;&#xA;msgSingle = xpath(msgInternalXML,&quot;/*[local-name()='Invoices' and namespace-uri()='http://Sp.LLT.Schemas.InvoiceXML']/*[local-name()='Invoice' and namespace-uri()=''][&quot; + varLoopItem + &quot;]&quot;);&#xD;&#xA;&#xD;&#xA;// Assign InterfaceFileName&#xD;&#xA;msgSingle.InterfaceFileName = varFileName;&#xD;&#xA;&#xD;&#xA;// Perform validation&#xD;&#xA;varValidationErrors = Sp.LLT.Common.Validations.ValidateInvoice(msgSingle);&#xD;&#xA;&#xD;&#xA;msgSingle.InterfaceStatus = Sp.LLT.Common.LLTHelperClass.GetInterfaceStatus(varValidationErrors);&#xD;&#xA;msgSingle.InterfaceMessage = Sp.LLT.Common.LLTHelperClass.GetInterfaceMessage(varValidationErrors);" />
+                                    <om:Property Name="ReportToAnalyst" Value="False" />
+                                    <om:Property Name="Name" Value="MessageAssignment_2" />
+                                    <om:Property Name="Signal" Value="False" />
+                                </om:Element>
+                                <om:Element Type="MessageRef" OID="7c89bf4a-c137-45c4-9b3e-bdbadd38206b" ParentLink="Construct_MessageRef" LowerBound="106.43" HigherBound="106.52">
+                                    <om:Property Name="Ref" Value="msgSingle" />
+                                    <om:Property Name="ReportToAnalyst" Value="True" />
+                                    <om:Property Name="Signal" Value="False" />
+                                </om:Element>
+                            </om:Element>
+                            <om:Element Type="VariableAssignment" OID="b79c2276-831e-4b67-948a-bf5fcb4a4ecc" ParentLink="ComplexStatement_Statement" LowerBound="124.1" HigherBound="138.1">
+                                <om:Property Name="Expression" Value="if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read(&quot;Sp.LLT&quot;, &quot;ShowAdminLogs&quot;)) == &quot;Yes&quot;)&#xD;&#xA;{&#xD;&#xA;    varTempXML = new System.Xml.XmlDocument();&#xD;&#xA;    varTempXML = msgSingle;&#xD;&#xA;    if(varTempXML.OuterXml.Length &lt; 30000)&#xD;&#xA;    {&#xD;&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgSingle&quot;,varTempXML.OuterXml);&#xD;&#xA;    }&#xD;&#xA;    else&#xD;&#xA;    {&#xD;&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgSingle&quot;,varTempXML.OuterXml.Substring(0,29500));&#xD;&#xA;    }&#xD;&#xA;}" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="PrintLogs" />
+                                <om:Property Name="Signal" Value="True" />
+                            </om:Element>
+                            <om:Element Type="Construct" OID="34cd945a-9fc9-4936-9674-3f31b82efd64" ParentLink="ComplexStatement_Statement" LowerBound="138.1" HigherBound="144.1">
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="Const_DBReq" />
+                                <om:Property Name="Signal" Value="True" />
+                                <om:Element Type="Transform" OID="d9bba6d3-d474-44f6-9e00-174883e1ebce" ParentLink="ComplexStatement_Statement" LowerBound="141.1" HigherBound="143.1">
+                                    <om:Property Name="ClassName" Value="Sp.LLT.Transforms.Map_InvoiceInternal_DBReq" />
+                                    <om:Property Name="ReportToAnalyst" Value="True" />
+                                    <om:Property Name="Name" Value="Transform_2" />
+                                    <om:Property Name="Signal" Value="True" />
+                                    <om:Element Type="MessagePartRef" OID="a95fb05b-844d-4fd1-a138-36f7f529b8b7" ParentLink="Transform_OutputMessagePartRef" LowerBound="142.48" HigherBound="142.56">
+                                        <om:Property Name="MessageRef" Value="msgDBreq" />
+                                        <om:Property Name="ReportToAnalyst" Value="True" />
+                                        <om:Property Name="Name" Value="MessagePartReference_4" />
+                                        <om:Property Name="Signal" Value="False" />
+                                    </om:Element>
+                                    <om:Element Type="MessagePartRef" OID="5b23a7ca-ee50-466e-8d10-f937a4e3929e" ParentLink="Transform_InputMessagePartRef" LowerBound="142.105" HigherBound="142.114">
+                                        <om:Property Name="MessageRef" Value="msgSingle" />
+                                        <om:Property Name="ReportToAnalyst" Value="True" />
+                                        <om:Property Name="Name" Value="MessagePartReference_3" />
+                                        <om:Property Name="Signal" Value="False" />
+                                    </om:Element>
+                                </om:Element>
+                                <om:Element Type="MessageRef" OID="8d3b844a-20df-4b65-bce4-ba471fd9736d" ParentLink="Construct_MessageRef" LowerBound="139.43" HigherBound="139.51">
+                                    <om:Property Name="Ref" Value="msgDBreq" />
+                                    <om:Property Name="ReportToAnalyst" Value="True" />
+                                    <om:Property Name="Signal" Value="False" />
+                                </om:Element>
+                            </om:Element>
+                            <om:Element Type="VariableAssignment" OID="be7196ef-c5dd-4016-94b0-16c309377a3b" ParentLink="ComplexStatement_Statement" LowerBound="144.1" HigherBound="158.1">
+                                <om:Property Name="Expression" Value="if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read(&quot;Sp.LLT&quot;, &quot;ShowAdminLogs&quot;)) == &quot;Yes&quot;)&#xD;&#xA;{&#xD;&#xA;    varTempXML = new System.Xml.XmlDocument();&#xD;&#xA;    varTempXML = msgDBreq;&#xD;&#xA;    if(varTempXML.OuterXml.Length &lt; 30000)&#xD;&#xA;    {&#xD;&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgDBreq&quot;,varTempXML.OuterXml);&#xD;&#xA;    }&#xD;&#xA;    else&#xD;&#xA;    {&#xD;&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgDBreq&quot;,varTempXML.OuterXml.Substring(0,29500));&#xD;&#xA;    }&#xD;&#xA;}" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="PrintLogs" />
+                                <om:Property Name="Signal" Value="False" />
+                            </om:Element>
+                            <om:Element Type="Send" OID="5c2c146d-e5c3-4ac4-9a21-1026bb81e3e6" ParentLink="ComplexStatement_Statement" LowerBound="158.1" HigherBound="160.1">
+                                <om:Property Name="PortName" Value="Port_SndRcvLLTInvoiceFFtoDB" />
+                                <om:Property Name="MessageName" Value="msgDBreq" />
+                                <om:Property Name="OperationName" Value="Operation_1" />
+                                <om:Property Name="OperationMessageName" Value="Request" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="Send_1" />
+                                <om:Property Name="Signal" Value="True" />
+                            </om:Element>
+                            <om:Element Type="Receive" OID="039f6dd6-7469-47d7-8a29-b24375899ede" ParentLink="ComplexStatement_Statement" LowerBound="160.1" HigherBound="162.1">
+                                <om:Property Name="Activate" Value="False" />
+                                <om:Property Name="PortName" Value="Port_SndRcvLLTInvoiceFFtoDB" />
+                                <om:Property Name="MessageName" Value="msgDBresp" />
+                                <om:Property Name="OperationName" Value="Operation_1" />
+                                <om:Property Name="OperationMessageName" Value="Response" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="Receive_2" />
+                                <om:Property Name="Signal" Value="True" />
+                            </om:Element>
+                            <om:Element Type="VariableAssignment" OID="80cefff2-ff1b-4a9c-8264-27ae901c1e8e" ParentLink="ComplexStatement_Statement" LowerBound="162.1" HigherBound="176.1">
+                                <om:Property Name="Expression" Value="if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read(&quot;Sp.LLT&quot;, &quot;ShowAdminLogs&quot;)) == &quot;Yes&quot;)&#xD;&#xA;{&#xD;&#xA;    varTempXML = new System.Xml.XmlDocument();&#xD;&#xA;    varTempXML = msgDBresp;&#xD;&#xA;    if(varTempXML.OuterXml.Length &lt; 30000)&#xD;&#xA;    {&#xD;&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgDBresp&quot;,varTempXML.OuterXml);&#xD;&#xA;    }&#xD;&#xA;    else&#xD;&#xA;    {&#xD;&#xA;        System.Diagnostics.EventLog.WriteEntry(&quot;LLTmsgDBresp&quot;,varTempXML.OuterXml.Substring(0,29500));&#xD;&#xA;    }&#xD;&#xA;}" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="PrintLogs" />
+                                <om:Property Name="Signal" Value="True" />
+                            </om:Element>
+                            <om:Element Type="Catch" OID="3cec6aaf-43d0-4f7e-91bc-f41aa78ea232" ParentLink="Scope_Catch" LowerBound="179.1" HigherBound="185.1">
+                                <om:Property Name="ExceptionName" Value="exin" />
+                                <om:Property Name="ExceptionType" Value="System.Exception" />
+                                <om:Property Name="IsFaultMessage" Value="False" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="exin" />
+                                <om:Property Name="Signal" Value="True" />
+                                <om:Element Type="VariableAssignment" OID="156f4c32-d9c8-4b3d-8bc2-9d9467b1a69a" ParentLink="Catch_Statement" LowerBound="182.1" HigherBound="184.1">
+                                    <om:Property Name="Expression" Value="System.Diagnostics.EventLog.WriteEntry(&quot;LLTInvoiceFFtoDBException&quot;,exin.Message);" />
+                                    <om:Property Name="ReportToAnalyst" Value="True" />
+                                    <om:Property Name="Name" Value="Expression_1" />
+                                    <om:Property Name="Signal" Value="False" />
+                                </om:Element>
+                            </om:Element>
+                        </om:Element>
+                    </om:Element>
+                    <om:Element Type="Catch" OID="9a15bb3b-13ef-4a76-ae20-41d85593764e" ParentLink="Scope_Catch" LowerBound="191.1" HigherBound="197.1">
+                        <om:Property Name="ExceptionName" Value="ex" />
+                        <om:Property Name="ExceptionType" Value="System.Exception" />
+                        <om:Property Name="IsFaultMessage" Value="False" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="ex" />
+                        <om:Property Name="Signal" Value="True" />
+                        <om:Element Type="VariableAssignment" OID="82e7d43b-5abf-4871-86fa-16824517f164" ParentLink="Catch_Statement" LowerBound="194.1" HigherBound="196.1">
+                            <om:Property Name="Expression" Value="System.Diagnostics.EventLog.WriteEntry(&quot;LLTInvoiceFFtoDBException&quot;,ex.Message);" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Name" Value="Expression_1" />
+                            <om:Property Name="Signal" Value="True" />
+                        </om:Element>
+                    </om:Element>
+                </om:Element>
+                <om:Element Type="VariableAssignment" OID="8b2d1f07-5dfe-4e37-9ebd-a8dcb41a69e8" ParentLink="ServiceBody_Statement" LowerBound="199.1" HigherBound="201.1">
+                    <om:Property Name="Expression" Value="System.Diagnostics.EventLog.WriteEntry(&quot;LLT InvoiceFF_DB Process End&quot;,&quot;LLT InvoiceFF_DB Process Completed&quot;);" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Process_End" />
+                    <om:Property Name="Signal" Value="False" />
+                </om:Element>
+            </om:Element>
+            <om:Element Type="PortDeclaration" OID="2de59fd9-cf1b-42ca-ba3f-4a01455af967" ParentLink="ServiceDeclaration_PortDeclaration" LowerBound="21.1" HigherBound="23.1">
+                <om:Property Name="PortModifier" Value="Implements" />
+                <om:Property Name="Orientation" Value="Left" />
+                <om:Property Name="PortIndex" Value="-1" />
+                <om:Property Name="IsWebPort" Value="False" />
+                <om:Property Name="OrderedDelivery" Value="False" />
+                <om:Property Name="DeliveryNotification" Value="None" />
+                <om:Property Name="Type" Value="Sp.LLT.Orchestrations.PortType_RcvLLTInvoiceFF" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="Port_RcvLLTInvoiceFF" />
+                <om:Property Name="Signal" Value="True" />
+                <om:Element Type="LogicalBindingAttribute" OID="fba55c0f-65e7-4187-8e86-580475b671ed" ParentLink="PortDeclaration_CLRAttribute" LowerBound="21.1" HigherBound="22.1">
+                    <om:Property Name="Signal" Value="False" />
+                </om:Element>
+            </om:Element>
+            <om:Element Type="PortDeclaration" OID="c53952ba-1f7a-4178-ae54-94e6da3dca15" ParentLink="ServiceDeclaration_PortDeclaration" LowerBound="23.1" HigherBound="25.1">
+                <om:Property Name="PortModifier" Value="Uses" />
+                <om:Property Name="Orientation" Value="Right" />
+                <om:Property Name="PortIndex" Value="64" />
+                <om:Property Name="IsWebPort" Value="False" />
+                <om:Property Name="OrderedDelivery" Value="False" />
+                <om:Property Name="DeliveryNotification" Value="None" />
+                <om:Property Name="Type" Value="Sp.LLT.Orchestrations.PortType_SndRcvLLTInvoiceFFtoDB" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="Port_SndRcvLLTInvoiceFFtoDB" />
+                <om:Property Name="Signal" Value="False" />
+                <om:Element Type="LogicalBindingAttribute" OID="4072b053-0455-4d38-b8cd-fe1a5833890f" ParentLink="PortDeclaration_CLRAttribute" LowerBound="23.1" HigherBound="24.1">
+                    <om:Property Name="Signal" Value="False" />
+                </om:Element>
+            </om:Element>
+        </om:Element>
+    </om:Element>
+</om:MetaModel>
+#endif // __DESIGNER_DATA
+[Microsoft.XLANGs.BaseTypes.BPELExportable(false)]
+module Sp.LLT.Orchestrations
+{
+    internal porttype PortType_RcvLLTInvoiceFF
+    {
+        oneway Operation_1
+        {
+            Sp.LLT.Schemas.InvoiceFF
+        };
+    };
+    internal porttype PortType_SndRcvLLTInvoiceFFtoDB
+    {
+        requestresponse Operation_1
+        {
+            Sp.LLT.Schemas.uspLLTInvInsert_TypedProcedure_dbo.InterfaceLLTInvoiceInsert, Sp.LLT.Schemas.uspLLTInvInsert_TypedProcedure_dbo.InterfaceLLTInvoiceInsertResponse
+        };
+    };
+    [Microsoft.XLANGs.BaseTypes.BPELExportable(false)]
+    internal service Process_LLTInvoiceFFToDB
+    {
+        [Microsoft.XLANGs.BaseTypes.LogicalBinding()]
+        port implements PortType_RcvLLTInvoiceFF Port_RcvLLTInvoiceFF;
+        [Microsoft.XLANGs.BaseTypes.LogicalBinding()]
+        port uses PortType_SndRcvLLTInvoiceFFtoDB Port_SndRcvLLTInvoiceFFtoDB;
+        message Sp.LLT.Schemas.InvoiceFF msgInvoiceFF;
+        message Sp.LLT.Schemas.SSOValues msgSSOValues;
+        message Sp.LLT.Schemas.InvoiceXML msgInternalXML;
+        message Sp.LLT.Schemas.InvoiceInternalSingle msgSingle;
+        message Sp.LLT.Schemas.uspLLTInvInsert_TypedProcedure_dbo.InterfaceLLTInvoiceInsert msgDBreq;
+        message Sp.LLT.Schemas.uspLLTInvInsert_TypedProcedure_dbo.InterfaceLLTInvoiceInsertResponse msgDBresp;
+        System.String varValidationErrors;
+        System.String varLoopItem;
+        System.Int32 varLoopCounter;
+        System.String varFileName;
+        System.String varExceptionmsg;
+        System.Text.StringBuilder varEmailBody;
+        System.Xml.XmlDocument varTempXML;
+        System.Int32 varCount;
+        body ()
+        {
+            [Microsoft.XLANGs.BaseTypes.DesignerPosition("dc1e1015-1212-4f7e-bba1-1a1cc82df6c3")]
+            activate receive (Port_RcvLLTInvoiceFF.Operation_1, msgInvoiceFF);
+            varValidationErrors = "";
+            varLoopItem = "";
+            varLoopCounter = 0;
+            varFileName = "";
+            varExceptionmsg = "";
+            varEmailBody = new System.Text.StringBuilder();
+            varTempXML = new System.Xml.XmlDocument();
+            [Microsoft.XLANGs.BaseTypes.DesignerPosition("227a846c-918b-44fa-9194-0a9ba65b9ae1")]
+            System.Diagnostics.EventLog.WriteEntry("LLT InvoiceFF Process Start","LLT InvoiceFF Process Started");
+            varFileName = msgInvoiceFF(FILE.ReceivedFileName);
+            varFileName = System.IO.Path.GetFileName(varFileName);
+            System.Diagnostics.EventLog.WriteEntry("FileName",varFileName);
+            [Microsoft.XLANGs.BaseTypes.DesignerPosition("5de63f4b-5316-4a44-9ad2-f23aad3ebd7a")]
+            scope
+            {
+                body
+                {
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("17e5d737-03a5-48b0-a061-205e3cd87261")]
+                    if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read("Sp.LLT", "ShowAdminLogs")) == "Yes")
+                    {
+                        varTempXML= new System.Xml.XmlDocument();
+                        varTempXML = msgInvoiceFF;
+                        if(varTempXML.OuterXml.Length < 30000)
+                        {
+                            System.Diagnostics.EventLog.WriteEntry("LLTmsgInvoiceFF",varTempXML.OuterXml);
+                        }
+                        else
+                        {
+                            System.Diagnostics.EventLog.WriteEntry("LLTmsgInvoiceFF",varTempXML.OuterXml.Substring(0,29500));
+                        }
+                    }
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("25f9afa1-93d4-4972-80d1-a1ac07c33ad1")]
+                    construct msgInternalXML
+                    {
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("5d220e24-288f-48b5-aa45-00f5ea23ceba")]
+                        transform (msgInternalXML) = Sp.LLT.Transforms.Map_InvoiceFF_InvoiceInternal (msgInvoiceFF);
+                    }
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("f0513996-0f16-4ac3-8c17-7da9bd9b1a65")]
+                    
+                    if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read("Sp.LLT", "ShowAdminLogs")) == "Yes")
+                    {
+                        varTempXML= new System.Xml.XmlDocument();
+                        varTempXML = msgInternalXML;
+                        if(varTempXML.OuterXml.Length < 30000)
+                        {
+                            System.Diagnostics.EventLog.WriteEntry("LLTmsgInternalXML",varTempXML.OuterXml);
+                        }
+                        else
+                        {
+                            System.Diagnostics.EventLog.WriteEntry("LTTmsgInternalXML",varTempXML.OuterXml.Substring(0,29500));
+                        }
+                    }
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("4f9a3f0d-cee3-4763-b9ea-397f76463453")]
+                    varCount = System.Convert.ToInt32(xpath(msgInternalXML,"count(/*[local-name()='Invoices' and namespace-uri()='http://Sp.LLT.Schemas.InvoiceXML']/*[local-name()='Invoice' and namespace-uri()=''])"));
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("886dc624-51fe-42e4-b372-31c2aa979690")]
+                    while (varLoopCounter < varCount)
+                    {
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("a15d6240-1ae8-4a48-960c-039e2f7e7ea8")]
+                        scope
+                        {
+                            body
+                            {
+                                [Microsoft.XLANGs.BaseTypes.DesignerPosition("8a5be09d-4eb9-4f65-ba68-51e438161c2d")]
+                                construct msgSingle
+                                {
+                                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("c76a397a-c444-4de6-ad72-0e8b506c466e")]
+                                    varLoopCounter = varLoopCounter + 1;
+                                    varLoopItem = varLoopCounter.ToString();
+                                    
+                                    // Extract the invoice
+                                    msgSingle = xpath(msgInternalXML,"/*[local-name()='Invoices' and namespace-uri()='http://Sp.LLT.Schemas.InvoiceXML']/*[local-name()='Invoice' and namespace-uri()=''][" + varLoopItem + "]");
+                                    
+                                    // Assign InterfaceFileName
+                                    msgSingle.InterfaceFileName = varFileName;
+                                    
+                                    // Perform validation
+                                    varValidationErrors = Sp.LLT.Common.Validations.ValidateInvoice(msgSingle);
+                                    
+                                    msgSingle.InterfaceStatus = Sp.LLT.Common.LLTHelperClass.GetInterfaceStatus(varValidationErrors);
+                                    msgSingle.InterfaceMessage = Sp.LLT.Common.LLTHelperClass.GetInterfaceMessage(varValidationErrors);
+                                }
+                                [Microsoft.XLANGs.BaseTypes.DesignerPosition("b79c2276-831e-4b67-948a-bf5fcb4a4ecc")]
+                                if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read("Sp.LLT", "ShowAdminLogs")) == "Yes")
+                                {
+                                    varTempXML = new System.Xml.XmlDocument();
+                                    varTempXML = msgSingle;
+                                    if(varTempXML.OuterXml.Length < 30000)
+                                    {
+                                        System.Diagnostics.EventLog.WriteEntry("LLTmsgSingle",varTempXML.OuterXml);
+                                    }
+                                    else
+                                    {
+                                        System.Diagnostics.EventLog.WriteEntry("LLTmsgSingle",varTempXML.OuterXml.Substring(0,29500));
+                                    }
+                                }
+                                [Microsoft.XLANGs.BaseTypes.DesignerPosition("34cd945a-9fc9-4936-9674-3f31b82efd64")]
+                                construct msgDBreq
+                                {
+                                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("d9bba6d3-d474-44f6-9e00-174883e1ebce")]
+                                    transform (msgDBreq) = Sp.LLT.Transforms.Map_InvoiceInternal_DBReq (msgSingle);
+                                }
+                                [Microsoft.XLANGs.BaseTypes.DesignerPosition("be7196ef-c5dd-4016-94b0-16c309377a3b")]
+                                if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read("Sp.LLT", "ShowAdminLogs")) == "Yes")
+                                {
+                                    varTempXML = new System.Xml.XmlDocument();
+                                    varTempXML = msgDBreq;
+                                    if(varTempXML.OuterXml.Length < 30000)
+                                    {
+                                        System.Diagnostics.EventLog.WriteEntry("LLTmsgDBreq",varTempXML.OuterXml);
+                                    }
+                                    else
+                                    {
+                                        System.Diagnostics.EventLog.WriteEntry("LLTmsgDBreq",varTempXML.OuterXml.Substring(0,29500));
+                                    }
+                                }
+                                [Microsoft.XLANGs.BaseTypes.DesignerPosition("5c2c146d-e5c3-4ac4-9a21-1026bb81e3e6")]
+                                send (Port_SndRcvLLTInvoiceFFtoDB.Operation_1, msgDBreq);
+                                [Microsoft.XLANGs.BaseTypes.DesignerPosition("039f6dd6-7469-47d7-8a29-b24375899ede")]
+                                receive (Port_SndRcvLLTInvoiceFFtoDB.Operation_1, msgDBresp);
+                                [Microsoft.XLANGs.BaseTypes.DesignerPosition("80cefff2-ff1b-4a9c-8264-27ae901c1e8e")]
+                                if(System.Convert.ToString(Sp.LLT.Common.SSOClientHelper.Read("Sp.LLT", "ShowAdminLogs")) == "Yes")
+                                {
+                                    varTempXML = new System.Xml.XmlDocument();
+                                    varTempXML = msgDBresp;
+                                    if(varTempXML.OuterXml.Length < 30000)
+                                    {
+                                        System.Diagnostics.EventLog.WriteEntry("LLTmsgDBresp",varTempXML.OuterXml);
+                                    }
+                                    else
+                                    {
+                                        System.Diagnostics.EventLog.WriteEntry("LLTmsgDBresp",varTempXML.OuterXml.Substring(0,29500));
+                                    }
+                                }
+                            }
+                            exceptions
+                            {
+                                [Microsoft.XLANGs.BaseTypes.DesignerPosition("3cec6aaf-43d0-4f7e-91bc-f41aa78ea232")]
+                                catch (System.Exception exin)
+                                {
+                                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("156f4c32-d9c8-4b3d-8bc2-9d9467b1a69a")]
+                                    System.Diagnostics.EventLog.WriteEntry("LLTInvoiceFFtoDBException",exin.Message);
+                                }
+                            }
+                        }
+                    }
+                }
+                exceptions
+                {
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("9a15bb3b-13ef-4a76-ae20-41d85593764e")]
+                    catch (System.Exception ex)
+                    {
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("82e7d43b-5abf-4871-86fa-16824517f164")]
+                        System.Diagnostics.EventLog.WriteEntry("LLTInvoiceFFtoDBException",ex.Message);
+                    }
+                }
+            }
+            [Microsoft.XLANGs.BaseTypes.DesignerPosition("8b2d1f07-5dfe-4e37-9ebd-a8dcb41a69e8")]
+            System.Diagnostics.EventLog.WriteEntry("LLT InvoiceFF_DB Process End","LLT InvoiceFF_DB Process Completed");
+        }
+    }
+}
+
